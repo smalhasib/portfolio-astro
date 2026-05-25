@@ -1,7 +1,7 @@
 ---
 import Mascot from "./Mascot.astro";
 import Doodle from "./Doodle.astro";
-import { HEADLINE, SKILLS_HERO, HERO_STATS, CV_HREF } from "@/lib/data";
+import { HEADLINE, SKILLS_HERO, HERO_STATS } from "@/lib/data";
 
 const h = HEADLINE;
 const statPos = ["top:4%;left:-12%", "top:48%;right:-10%", "bottom:0%;left:-8%"];
@@ -42,12 +42,6 @@ const statRot = ["-9deg", "7deg", "-4deg"];
             see my work
             <svg width="20" height="14" viewBox="0 0 28 16" aria-hidden="true">
               <path d="M2 8 H 22 M16 2 L 24 8 L 16 14" fill="none" stroke="#1a1411" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </a>
-          <a class="btn" href={CV_HREF} target="_blank" rel="noopener">
-            grab my CV
-            <svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true">
-              <path d="M7 1 V 10 M3 7 L 7 11 L 11 7 M2 14 H 12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </a>
         </div>

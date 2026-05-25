@@ -9,7 +9,7 @@
   --cream:#F7EEDD;
   --paper:#FFFFFF;
   --ink:#241F1B;
-  --ink-soft:#5A524A;
+  --ink-soft:#3D362F;
   --coral:#FF6B5E;
   --sky:#5BB8E6;
   --sun:#FFC53D;
@@ -47,7 +47,7 @@
   --cream:#1F1A14;
   --paper:#2C251D;
   --ink:#F4E9D3;
-  --ink-soft:#A89379;
+  --ink-soft:#D6C5A6;
   --coral:#FF7A6E;
   --sky:#6BC4F0;
   --sun:#FFCF52;
@@ -357,9 +357,10 @@ section h2{ font-size: clamp(2rem, 4.5vw, 3.2rem) }
   width: 16px; height:16px; border-radius:50%;
   background: var(--accent); border:3px solid var(--ink);
 }
-.tl-date{ font-family:var(--font-jetbrains),monospace; font-size:12px; color:var(--fg-soft); letter-spacing:.02em }
+.tl-date{ font-family:var(--font-jetbrains),monospace; font-size:13px; font-weight:600; color:var(--fg-soft); letter-spacing:.02em }
 .tl-title{ font-family:var(--font-fredoka),sans-serif; font-weight:600; font-size:18px; margin-top:4px }
-.tl-co{ color: var(--fg-soft); font-weight:700 }
+.tl-co{ color: var(--accent); font-weight:800 }
+.tl-where{ font-family:var(--font-jetbrains),monospace; font-size:11.5px; color:var(--fg-soft); letter-spacing:.02em; margin-top:3px }
 
 /* contact giant block */
 .contact-mega{
@@ -479,7 +480,6 @@ section h2{ font-size: clamp(2rem, 4.5vw, 3.2rem) }
 
   .work-card{ padding: 20px 18px !important; transform: rotate(0deg) !important; }
   .work-card > div:first-child{ grid-template-columns: 1fr !important; gap: 12px !important; }
-  .work-card .mono[style*="38"]{ font-size: 22px !important }
   .work-card h3{ font-size: 22px !important }
   .work-card > div:last-child > div{ grid-template-columns: 1fr !important; }
 

@@ -163,7 +163,7 @@ h1.title{ font-size: clamp(2.4rem, 5.4vw, 4rem); line-height:1.05; text-wrap:bal
   letter-spacing:.06em;
 }
 .prose h3{ font-size: 1.25rem; margin-top: 1.4em; }
-.prose p{ color: var(--ink) }
+.prose p{ color: var(--ink); font-weight: 500 }
 .prose p.lede{ font-size: 22px; color: var(--ink); font-weight: 700; line-height: 1.45 }
 .prose strong{ background: linear-gradient(transparent 60%, var(--sun) 60% 92%, transparent 92%); padding: 0 2px; font-weight: 800 }
 .prose em{ font-style: italic; color: var(--ink-soft) }

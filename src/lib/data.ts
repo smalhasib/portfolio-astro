@@ -4,14 +4,28 @@ export const HEADLINE = { lead: "I build", pop: "AI systems", tail: "that actual
 
 export const SKILLS_HERO = ["Python", "LangChain", "RAG", "Laravel", "Vue", "Svelte", "Postgres", "Docker"];
 
+// First professional software role (Rangan Studio, Oct 2021) — anchors the
+// experience counter so it self-updates each build instead of going stale.
+export const CAREER_START = new Date("2021-10-01");
+
+export function yearsSince(start: Date, now: Date = new Date()): number {
+  let yrs = now.getFullYear() - start.getFullYear();
+  const beforeAnniversary =
+    now.getMonth() < start.getMonth() ||
+    (now.getMonth() === start.getMonth() && now.getDate() < start.getDate());
+  if (beforeAnniversary) yrs--;
+  return yrs;
+}
+
+export const EXPERIENCE_YEARS = yearsSince(CAREER_START);
+
 // Locked Tweaks defaults from the design tool.
 export const HERO_STATS = [
-  { num: "3+ yrs", lbl: "experience" },
+  { num: `${EXPERIENCE_YEARS}+ yrs`, lbl: "experience" },
 ];
 
 export type WorkItem = {
   id: string;
-  n: string;
   name: string;
   year: string;
   role: string;
@@ -27,7 +41,6 @@ export type WorkItem = {
 export const WORK: WorkItem[] = [
   {
     id: "fluentbot",
-    n: "01",
     name: "FluentBot",
     year: "2025 → now",
     role: "Lead Engineer",
@@ -48,7 +61,6 @@ export const WORK: WorkItem[] = [
   },
   {
     id: "mysust",
-    n: "02",
     name: "MySUST",
     year: "2023–2024",
     role: "Mobile dev",
@@ -74,18 +86,21 @@ export const EXPERIENCE = [
     when: "Feb 2025 — Present",
     title: "Software Engineer (AI & Full Stack)",
     co: "AuthLab",
+    where: "Sylhet, Bangladesh · On-site",
     body: "Lead Engineer for FluentBot. RAG architecture, LangGraph orchestration, blue-green deploys, real-time training status, RBAC, analytics modules. Built the Vue admin app and refactored the Svelte widget to vanilla.",
   },
   {
     when: "Mar 2024 — Jan 2025",
     title: "Junior Software Engineer (Mobile)",
     co: "InfancyIT Limited",
+    where: "Sylhet, Bangladesh · Hybrid",
     body: "Flutter apps across Android and iOS, CI/CD for web and mobile, Spring Boot backend work.",
   },
   {
     when: "May 2023 — Feb 2024",
     title: "Trainee Software Engineer (Part-time)",
     co: "InfancyIT Limited",
+    where: "Sylhet, Bangladesh · Hybrid",
     body: "Cross-platform Flutter plus native Android/iOS. Shipped MySUST and Wali Woo — in-app purchase, ML Kit, Firebase, AdMob.",
   },
   {

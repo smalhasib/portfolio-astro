@@ -1,18 +1,18 @@
 ---
-import { EXPERIENCE, SKILL_GROUPS, COMMUNITY, CV_HREF } from "@/lib/data";
+import { EXPERIENCE, SKILL_GROUPS, COMMUNITY, CV_HREF, EXPERIENCE_YEARS } from "@/lib/data";
 ---
 
 <section id="about">
   <div class="wrap">
     <div class="row" style="margin-bottom:22px;gap:18px">
-      <span class="eyebrow">03 · About</span>
+      <span class="eyebrow">About</span>
     </div>
 
     <div class="grid" style="grid-template-columns:1.1fr .9fr;gap:56px;align-items:start">
       <div>
         <h2 style="margin-bottom:22px">The short version.</h2>
         <p style="margin-bottom:16px;font-size:18px">
-          I&apos;m a results-driven software engineer with 3+ years of experience. I moved from mobile development into
+          I&apos;m a results-driven software engineer with {EXPERIENCE_YEARS}+ years of experience. I moved from mobile development into
           architecting enterprise-grade AI solutions, and in 2025 built and deployed <b>FluentBot</b> — a RAG-based
           customer support agent — owning the full lifecycle.
         </p>
@@ -27,6 +27,7 @@ import { EXPERIENCE, SKILL_GROUPS, COMMUNITY, CV_HREF } from "@/lib/data";
             <div class="tl-row">
               <div class="tl-date">{e.when}</div>
               <div class="tl-title">{e.title} <span class="tl-co">· {e.co}</span></div>
+              {"where" in e && e.where && <div class="tl-where">{e.where}</div>}
               <p style="color:var(--fg-soft);margin-top:6px;max-width:560px">{e.body}</p>
             </div>
           ))}
