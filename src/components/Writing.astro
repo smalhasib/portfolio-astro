@@ -1,7 +1,8 @@
 ---
 import { getCollection } from "astro:content";
 import Doodle from "./Doodle.astro";
-import { byDateDesc } from "@/lib/posts";
+import NewBurst from "./post/NewBurst.astro";
+import { byDateDesc, isNew } from "@/lib/posts";
 
 const posts = (await getCollection("posts")).sort(byDateDesc).slice(0, 3);
 const tagColor = ["var(--sun)", "var(--sky)", "var(--mint)"];
@@ -15,7 +16,7 @@ const tagColor = ["var(--sun)", "var(--sky)", "var(--mint)"];
     </div>
     <div style="display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:34px">
       <h2>Recent posts.</h2>
-      <a href="/writing" class="mono" style="color:var(--fg-soft);font-size:13px;text-decoration:underline;text-decoration-style:wavy">all posts →</a>
+      <a href="/writing" class="mono" style="color:var(--accent);font-weight:700;font-size:14px;text-decoration:underline;text-decoration-style:wavy">all posts →</a>
     </div>
 
     <div class="grid" style="gap:22px">
@@ -27,7 +28,10 @@ const tagColor = ["var(--sun)", "var(--sky)", "var(--mint)"];
               <div class="mono" style="font-size:12px;color:var(--fg-soft);margin-top:6px">· {p.data.read}</div>
             </div>
             <div>
-              <h3 class="fredoka" style="font-size:24px;font-weight:700;line-height:1.15;margin-bottom:8px;text-wrap:balance">{p.data.title}</h3>
+              <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px">
+                <h3 class="fredoka" style="font-size:24px;font-weight:700;line-height:1.15;text-wrap:balance">{p.data.title}</h3>
+                {isNew(p.data.date) && <NewBurst />}
+              </div>
               <p style="color:var(--fg-soft);margin-bottom:14px">{p.data.excerpt}</p>
               <div class="row" style="flex-wrap:wrap;gap:8px">
                 {p.data.tags.map((t) => (

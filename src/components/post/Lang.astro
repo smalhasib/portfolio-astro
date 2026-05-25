@@ -1,0 +1,10 @@
+---
+// Wraps a single-language block inside a bilingual post. Visibility is driven
+// by [data-lang-active] on the parent .prose (see LangToggle + post.css).
+interface Props { code: "en" | "bn" }
+const { code } = Astro.props;
+---
+
+<div class="lang-block" data-lang={code}>
+  <slot />
+</div>

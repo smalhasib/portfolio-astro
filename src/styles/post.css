@@ -171,6 +171,49 @@ h1.title{ font-size: clamp(2.4rem, 5.4vw, 4rem); line-height:1.05; text-wrap:bal
 .prose ul li{ margin-bottom: 8px; }
 .prose ul li::marker{ color: var(--coral); font-size: 1.2em }
 
+/* markdown tables (e.g. cheat sheets) */
+.prose table{
+  width: 100%; border-collapse: collapse;
+  margin: 1.6em 0; font-size: .95em;
+  border: var(--outline) solid var(--ink);
+}
+.prose th, .prose td{
+  padding: 10px 14px; text-align: left;
+  border-bottom: 2px solid var(--ink); border-right: 2px solid var(--ink);
+  vertical-align: top;
+}
+.prose th:last-child, .prose td:last-child{ border-right: none }
+.prose thead th{
+  background: var(--sun); color: #1a1411;
+  font-family:var(--font-fredoka), sans-serif; font-weight: 700;
+}
+.prose tbody tr:last-child td{ border-bottom: none }
+
+/* bilingual post: language blocks + EN/বাংলা toggle */
+.lang-block{ display: none }
+.lang-block[data-lang="en"]{ display: block }
+.prose[data-lang-active="bn"] .lang-block[data-lang="en"]{ display: none }
+.prose[data-lang-active="bn"] .lang-block[data-lang="bn"]{ display: block }
+
+.lang-toggle{
+  position: fixed; right: 18px; bottom: 120px; z-index: 71;
+  display: flex; flex-direction: column; gap: 5px; padding: 5px;
+  background: var(--paper);
+  border: var(--outline) solid var(--ink);
+  border-radius: 16px;
+  box-shadow: 4px 4px 0 var(--ink);
+}
+.lang-btn{
+  font-family:var(--font-nunito), sans-serif; font-weight: 800; font-size: 12px;
+  padding: 6px 13px; border: none; border-radius: 11px;
+  background: transparent; color: var(--fg); cursor: pointer; text-align: center;
+  transition: background .18s, color .18s;
+}
+.lang-btn[aria-pressed="true"]{ background: var(--sun); color: #1a1411 }
+.lang-btn:hover[aria-pressed="false"]{ background: rgba(0,0,0,.06) }
+[data-dark="1"] .lang-btn:hover[aria-pressed="false"]{ background: rgba(255,255,255,.08) }
+@media (max-width: 720px){ .lang-toggle{ bottom: 100px } }
+
 /* inline code (excludes <pre><code>) */
 .prose :where(p, li, h2, h3) code{
   font-family:var(--font-jetbrains), monospace; font-size: .85em; font-weight: 600;
@@ -490,24 +533,6 @@ h1.title{ font-size: clamp(2.4rem, 5.4vw, 4rem); line-height:1.05; text-wrap:bal
 .react.idle-bob{ animation: pop-in-spring .6s cubic-bezier(.34,1.56,.64,1) both, react-idle 4s ease-in-out infinite; animation-delay: var(--d, 0s), calc(var(--d, 0s) + .8s); }
 @keyframes react-idle{ 0%,100%{ transform: rotate(var(--rot,0deg)) translateY(0) } 50%{ transform: rotate(var(--rot,0deg)) translateY(-3px) } }
 
-/* "NEW" burst — small spinning sticker */
-.new-burst{
-  position: relative; display: inline-block;
-  width: 38px; height: 38px;
-  animation: new-burst-spin 9s linear infinite;
-  flex-shrink: 0;
-}
-.new-burst svg{ width: 100%; height: 100%; display: block; overflow: visible }
-.new-burst-label{
-  position: absolute; inset: 0;
-  display: flex; align-items: center; justify-content: center;
-  font-family:var(--font-fredoka), sans-serif; font-weight: 700;
-  font-size: 10px; color: var(--ink);
-  transform: rotate(-12deg);
-  text-transform: uppercase; letter-spacing: .02em;
-}
-@keyframes new-burst-spin{ from{transform: rotate(0)} to{transform: rotate(360deg)} }
-
 /* ── Dark mode coverage for post-page components ─────────────────────────── */
 /* highlighted bold: the partial yellow band leaves light text unreadable in
    dark — switch to a full yellow chip with dark ink text. */
@@ -541,7 +566,6 @@ h1.title{ font-size: clamp(2.4rem, 5.4vw, 4rem); line-height:1.05; text-wrap:bal
 [data-dark="1"] .codeblock figcaption[data-rehype-pretty-code-title]{ color:#241F1B }
 [data-dark="1"] .compare .row{ border-bottom-color: rgba(244,233,211,.18) }
 [data-dark="1"] .react.heart[data-on="1"], [data-dark="1"] .react.save[data-on="1"]{ color:#1a1411 }
-[data-dark="1"] .new-burst-label{ color:#1a1411 }
 
 /* ── MDX posts: rehype-pretty-code figures dressed as code stickers ──────── */
 figure[data-rehype-pretty-code-figure]{ margin: 0; }
@@ -587,8 +611,6 @@ figure[data-rehype-pretty-code-figure]{ margin: 0; }
   .meta{ font-size: 12px; gap: 6px 12px }
   .byline{ font-size: 13px }
   .avatar-chip{ width: 36px; height: 36px }
-  .new-burst{ width: 30px; height: 30px }
-  .new-burst-label{ font-size: 9px }
 
   .cover-wrap{ padding: 0 18px }
   .cover{ grid-template-columns: 1fr !important; gap: 14px !important; padding: 20px 22px !important; text-align: left !important; }

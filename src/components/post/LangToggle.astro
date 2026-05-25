@@ -1,0 +1,25 @@
+---
+// EN / বাংলা switch for bilingual posts. Toggles [data-lang-active] on the
+// enclosing .prose; choice persists across posts via localStorage.
+---
+
+<div class="lang-toggle" role="group" aria-label="Article language">
+  <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+  <button type="button" class="lang-btn" data-lang="bn" aria-pressed="false">বাংলা</button>
+</div>
+
+<script>
+  const KEY = "post-lang";
+  const prose = document.querySelector<HTMLElement>(".prose");
+  const btns = Array.from(document.querySelectorAll<HTMLButtonElement>(".lang-toggle .lang-btn"));
+  const set = (lang: string) => {
+    if (!prose) return;
+    prose.setAttribute("data-lang-active", lang);
+    btns.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+    try { localStorage.setItem(KEY, lang); } catch {}
+  };
+  btns.forEach((b) => b.addEventListener("click", () => set(b.dataset.lang || "en")));
+  let initial = "en";
+  try { const s = localStorage.getItem(KEY); if (s === "en" || s === "bn") initial = s; } catch {}
+  set(initial);
+</script>

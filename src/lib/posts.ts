@@ -6,6 +6,13 @@ export type Post = CollectionEntry<"posts">;
 export const dateNum = (d: string) => Number(d.replace(/\./g, ""));
 export const byDateDesc = (a: Post, b: Post) => dateNum(b.data.date) - dateNum(a.data.date);
 
+// Published within the last `days` -> show the "NEW" burst.
+export function isNew(date: string, days = 30, now: Date = new Date()): boolean {
+  const [y, m, d] = date.split(".").map(Number);
+  const published = new Date(y, m - 1, d);
+  return (now.getTime() - published.getTime()) / 86400000 <= days;
+}
+
 // TOC from `## ` markdown headings and <H2 id="…">…</H2> components (flagship).
 export function buildToc(body: string): { id: string; text: string }[] {
   const slugify = (s: string) =>

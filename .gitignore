@@ -11,3 +11,7 @@ npm-debug.log*
 .env*
 # reference design handoff (not part of the app)
 /design-handoff
+# example posts — kept locally as templates, not tracked
+/src/content/posts/cutting-rag-latency-70.mdx
+/src/content/posts/langchain-js-to-python.mdx
+/src/content/posts/shrinking-chat-widget-80.mdx

@@ -10,6 +10,8 @@ import CRow from "../../components/post/CRow.astro";
 import Callout from "../../components/post/Callout.astro";
 import PullQuote from "../../components/post/PullQuote.astro";
 import StickyNote from "../../components/post/StickyNote.astro";
+import LangToggle from "../../components/post/LangToggle.astro";
+import Lang from "../../components/post/Lang.astro";
 import "../../styles/post.css";
 
 export async function getStaticPaths() {
@@ -25,7 +27,7 @@ const { Content } = await render(entry);
 const toc = buildToc(entry.body);
 const proseClass = entry.data.numbered === false ? "prose" : "prose prose-mdx";
 const tagColor = ["sun", "sky", "mint", "coral"];
-const components = { H2, Cover, Compare, CompareCol, CRow, Callout, PullQuote, StickyNote };
+const components = { H2, Cover, Compare, CompareCol, CRow, Callout, PullQuote, StickyNote, LangToggle, Lang };
 ---
 
 <Base title={`${entry.data.title} — S M Al Hasib`} description={entry.data.excerpt} ogType="article">
