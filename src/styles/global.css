@@ -456,6 +456,42 @@ section h2{ font-size: clamp(2rem, 4.5vw, 3.2rem) }
   .theme-toggle .sun-ico, .theme-toggle .moon-ico{ transition: none }
 }
 
+/* reading/scroll-progress bubble — bottom-right floating sticker (home + posts) */
+.read-bubble{
+  position: fixed; bottom: 18px; right: 18px; z-index: 70;
+  width: 76px; height: 76px;
+  background: var(--paper);
+  border: var(--outline) solid var(--ink);
+  border-radius: 50%;
+  box-shadow: 5px 5px 0 var(--ink);
+  display: flex; align-items: center; justify-content: center;
+  transform: rotate(-4deg);
+  animation: bubble-in .6s cubic-bezier(.34,1.56,.64,1) both;
+}
+.read-bubble svg{ position: absolute; inset: 0 }
+.read-bubble .lbl{
+  position: relative;
+  font-family:var(--font-fredoka), sans-serif; font-weight: 700;
+  font-size: 18px; color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.read-bubble .lbl small{
+  display: block; font-size: 9px; color: var(--ink-soft);
+  font-family:var(--font-jetbrains), monospace; font-weight: 500;
+  text-transform: uppercase; letter-spacing: .08em; margin-top: -2px;
+}
+.read-bubble::before{
+  content:""; position: absolute; top: -10px; right: -8px;
+  width: 22px; height: 22px;
+  background: var(--coral);
+  border: 2.5px solid var(--ink);
+  border-radius: 50%;
+  animation: blink-pulse 2.4s ease-in-out infinite;
+}
+@keyframes blink-pulse{ 0%,100%{ transform: scale(1); opacity:1 } 50%{ transform: scale(1.2); opacity: .7 } }
+@keyframes bubble-in{ 0%{ opacity:0; transform: rotate(-4deg) scale(0) } 80%{ transform: rotate(-4deg) scale(1.08) } 100%{ opacity:1; transform: rotate(-4deg) scale(1) } }
+@media (max-width: 720px){ .read-bubble{ width: 60px; height: 60px } .read-bubble .lbl{ font-size: 14px } }
+
 /* ── responsive breakpoints (homepage) ───────────────────────────────────── */
 /* tablet: 760px ↓ */
 @media (max-width: 760px){
