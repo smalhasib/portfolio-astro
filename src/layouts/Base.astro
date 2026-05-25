@@ -1,0 +1,49 @@
+---
+import "@fontsource-variable/fredoka";
+import "@fontsource-variable/nunito";
+import "@fontsource-variable/jetbrains-mono";
+import "../styles/global.css";
+import ThemeToggle from "@/components/ThemeToggle.astro";
+
+interface Props {
+  title?: string;
+  description?: string;
+  ogType?: string;
+}
+const {
+  title = "S M Al Hasib — full-stack engineer, AI end to end",
+  description = "Full-stack engineer based in Sylhet, Bangladesh. I architect AI systems end to end — retrieval, infra, the chat widget on the page, the deploys at 3am.",
+  ogType = "website",
+} = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+// Pre-paint: apply saved theme before CSS so dark pages don't flash light.
+const PREPAINT = `(function(){try{var t=localStorage.getItem('theme');if(t==='dark')document.documentElement.dataset.dark='1';else if(t==='light')document.documentElement.dataset.dark='0';else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.dark='1';}catch(_){}})();`;
+---
+
+<!doctype html>
+<html lang="en" data-density="regular" data-doodles="maximal">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline set:html={PREPAINT} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="alternate" type="application/rss+xml" title="S M Al Hasib — Writing" href="/rss.xml" />
+    <meta name="theme-color" content="#F7EEDD" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1F1A14" media="(prefers-color-scheme: dark)" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content="S M Al Hasib" />
+  </head>
+  <body>
+    <ThemeToggle />
+    <slot />
+  </body>
+</html>

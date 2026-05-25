@@ -1,0 +1,13 @@
+# build output
+/dist
+# generated types
+/.astro
+# deps
+/node_modules
+# misc
+.DS_Store
+*.pem
+npm-debug.log*
+.env*
+# reference design handoff (not part of the app)
+/design-handoff

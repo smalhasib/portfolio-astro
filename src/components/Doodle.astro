@@ -1,0 +1,43 @@
+---
+// Inline SVG doodle primitives ported from the handoff.
+interface Props {
+  name: "star" | "sparkle" | "squiggle" | "handArrow" | "squiggleUnderline";
+  size?: number;
+  color?: string;
+  width?: number;
+  rotate?: number;
+  spin?: boolean;
+}
+const { name, size = 28, color = "var(--ink)", width = 70, rotate = 0, spin = true } = Astro.props;
+---
+
+{name === "star" && (
+  <svg width={size} height={size} viewBox="0 0 32 32" class={spin ? "twinkle" : ""} style="display:inline-block;overflow:visible" aria-hidden="true">
+    <path d="M16 2 L19 13 L30 16 L19 19 L16 30 L13 19 L2 16 L13 13 Z" fill={color} stroke="#241F1B" stroke-width="2.5" stroke-linejoin="round"/>
+  </svg>
+)}
+
+{name === "sparkle" && (
+  <svg width={size} height={size} viewBox="0 0 20 20" class="twinkle" aria-hidden="true">
+    <path d="M10 0 L11.5 8.5 L20 10 L11.5 11.5 L10 20 L8.5 11.5 L0 10 L8.5 8.5 Z" fill={color}/>
+  </svg>
+)}
+
+{name === "squiggle" && (
+  <svg width={width} height="14" viewBox="0 0 70 14" aria-hidden="true">
+    <path d="M2 7 Q 10 -2, 18 7 T 34 7 T 50 7 T 68 7" fill="none" stroke={color} stroke-width="3" stroke-linecap="round"/>
+  </svg>
+)}
+
+{name === "handArrow" && (
+  <svg width={width} height="46" viewBox="0 0 90 50" style={`transform:rotate(${rotate}deg)`} aria-hidden="true">
+    <path d="M4 30 C 20 8, 40 6, 60 18 C 68 23, 74 30, 80 38" fill="none" stroke={color} stroke-width="3" stroke-linecap="round"/>
+    <path d="M80 38 L 70 36 M80 38 L 76 28" fill="none" stroke={color} stroke-width="3" stroke-linecap="round"/>
+  </svg>
+)}
+
+{name === "squiggleUnderline" && (
+  <svg viewBox="0 0 300 16" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M3 11 Q 25 1, 50 11 T 100 11 T 150 11 T 200 11 T 250 11 T 297 11"/>
+  </svg>
+)}

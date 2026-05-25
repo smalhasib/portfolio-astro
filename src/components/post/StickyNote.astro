@@ -1,0 +1,20 @@
+---
+interface Props {
+  tone?: "" | "coral" | "mint" | "paper";
+  label?: string;
+  tilt?: number;
+  max?: number;
+  align?: "left" | "right";
+  list?: boolean;
+}
+const { tone = "", label = "note", tilt, max, align, list = false } = Astro.props;
+let style = "";
+if (typeof tilt === "number") style += `transform:rotate(${tilt}deg);`;
+if (max) style += `max-width:${max}px;`;
+if (align === "right") style += "margin-left:auto;";
+---
+<aside class={`sticky-note ${tone}`} style={style}>
+  <span class="tape"></span>
+  <div class="lbl">{label}</div>
+  {list ? <slot /> : <div class="body"><slot /></div>}
+</aside>

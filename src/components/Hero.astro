@@ -1,0 +1,84 @@
+---
+import Mascot from "./Mascot.astro";
+import Doodle from "./Doodle.astro";
+import { HEADLINE, SKILLS_HERO, HERO_STATS, CV_HREF } from "@/lib/data";
+
+const h = HEADLINE;
+const statPos = ["top:4%;left:-12%", "top:48%;right:-10%", "bottom:0%;left:-8%"];
+const statRot = ["-9deg", "7deg", "-4deg"];
+---
+
+<section id="hero" style="padding-top:130px">
+  <div class="wrap">
+    <div class="hero-area" data-layout="left">
+      <div class="hero-left">
+        <div style="display:flex;align-items:center;gap:14px;margin-bottom:28px;position:relative;flex-wrap:wrap">
+          <span class="sticker sticker--press" style="--rot:-3deg;transform:rotate(-3deg);padding:10px 18px;border-radius:999px;font-family:var(--font-fredoka),sans-serif;font-weight:700;font-size:16px;background:var(--surface);display:inline-flex;align-items:center;gap:8px;white-space:nowrap">
+            <span style="font-size:22px">👋</span> hi, I&apos;m Hasib
+            <Doodle name="sparkle" size={14} color="var(--coral)" />
+          </span>
+          <span class="sticker sticker--press pop-in" style="--rot:4deg;transform:rotate(4deg);padding:8px 14px;border-radius:999px;background:var(--mint);font-family:var(--font-nunito),sans-serif;font-weight:800;font-size:13px;color:#1a1411;display:inline-flex;align-items:center;gap:8px">
+            <span style="width:9px;height:9px;border-radius:50%;background:#1d5a3a;box-shadow:0 0 0 3px #fff, 0 0 0 4.5px #241F1B"></span>
+            open to work
+          </span>
+        </div>
+
+        <h1 style="font-size:clamp(2.6rem, 6.4vw, 4.6rem);line-height:1.05;margin-bottom:22px;text-wrap:balance">
+          {h.lead}{" "}
+          <span class="squiggle-word" style="color:var(--accent);margin-right:0.18em">
+            {h.pop}
+            <Doodle name="squiggleUnderline" />
+          </span>{" "}
+          {h.tail}
+        </h1>
+
+        <p style="font-size:19px;max-width:540px;color:var(--fg-soft);margin-bottom:32px">
+          Full-stack engineer based in Sylhet, Bangladesh. I architect AI systems end to end — retrieval, infra, the
+          chat widget on the page, the deploys at 3am. I care about shipping things that make a number move.
+        </p>
+
+        <div class="hero-buttons row" style="flex-wrap:wrap;gap:14px;margin-bottom:36px">
+          <a class="btn btn--primary" href="#work">
+            see my work
+            <svg width="20" height="14" viewBox="0 0 28 16" aria-hidden="true">
+              <path d="M2 8 H 22 M16 2 L 24 8 L 16 14" fill="none" stroke="#1a1411" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+          <a class="btn" href={CV_HREF} target="_blank" rel="noopener">
+            grab my CV
+            <svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true">
+              <path d="M7 1 V 10 M3 7 L 7 11 L 11 7 M2 14 H 12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+
+        <div class="pill-row">
+          {SKILLS_HERO.map((s, i) => (
+            <span class="pill pill--tag pop-in" style={`--i:${i};animation-delay:${0.4 + i * 0.05}s`}>{s}</span>
+          ))}
+        </div>
+      </div>
+
+      <div class="character-stage" style="position:relative">
+        <div class="blob"></div>
+        <div class="doodle" style="top:-14px;left:20%"><Doodle name="star" size={28} color="var(--sun)" /></div>
+        <div class="doodle" style="top:30%;right:-22px"><Doodle name="sparkle" size={20} color="var(--ink)" /></div>
+        <div class="doodle" style="bottom:18px;right:10%"><Doodle name="sparkle" size={14} color="var(--ink)" /></div>
+        <div class="doodle doodle--extra" style="top:10%;right:10%"><Doodle name="sparkle" size={12} color="var(--coral)" /></div>
+        <div class="doodle doodle--extra" style="bottom:32%;left:-16px"><Doodle name="star" size={20} color="var(--coral)" /></div>
+        <div class="doodle doodle--extra" style="top:60%;right:-6%"><Doodle name="sparkle" size={16} color="var(--ink)" /></div>
+
+        <div style="position:absolute;inset:6%;overflow:visible">
+          <Mascot />
+        </div>
+
+        {HERO_STATS.map((s, i) => (
+          <div class="stat-sticker" style={`${statPos[i]};--rot:${statRot[i]};transform:rotate(${statRot[i]});animation-delay:${0.6 + i * 0.15}s`}>
+            <div class="num">{s.num}</div>
+            <div class="lbl">{s.lbl}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

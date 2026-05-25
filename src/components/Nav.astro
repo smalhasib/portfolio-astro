@@ -1,0 +1,40 @@
+---
+const ITEMS = [
+  { id: "hero", label: "Home" },
+  { id: "work", label: "Work" },
+  { id: "about", label: "About" },
+  { id: "writing", label: "Writing" },
+  { id: "contact", label: "Contact" },
+];
+---
+
+<div class="navwrap">
+  <nav class="nav" aria-label="Section navigation">
+    {ITEMS.map((it) => (
+      <a href={`#${it.id}`} data-nav={it.id} data-active={it.id === "hero" ? "1" : "0"}>
+        {it.label}
+      </a>
+    ))}
+  </nav>
+</div>
+
+<script>
+  const links = Array.from(document.querySelectorAll<HTMLAnchorElement>(".nav a[data-nav]"));
+  const ids = links.map((a) => a.dataset.nav!);
+  const els = ids.map((id) => document.getElementById(id)).filter(Boolean) as Element[];
+  if (els.length) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        if (visible[0]) {
+          const id = visible[0].target.id;
+          links.forEach((a) => (a.dataset.active = a.dataset.nav === id ? "1" : "0"));
+        }
+      },
+      { rootMargin: "-40% 0px -55% 0px", threshold: 0 }
+    );
+    els.forEach((el) => io.observe(el));
+  }
+</script>

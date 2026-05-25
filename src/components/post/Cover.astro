@@ -1,0 +1,31 @@
+---
+interface Props {
+  before: string; beforeSub: string;
+  result: string; resultSub: string;
+  after: string; afterSub: string;
+}
+const { before, beforeSub, result, resultSub, after, afterSub } = Astro.props;
+---
+
+<div class="cover-wrap" style="padding:0;margin-top:1.6em;margin-bottom:1.6em">
+  <div class="cover">
+    <div class="cover-decor">
+      <svg width="32" height="32" viewBox="0 0 20 20"><path d="M10 0 L11.5 8.5 L20 10 L11.5 11.5 L10 20 L8.5 11.5 L0 10 L8.5 8.5 Z" fill="var(--ink)"/></svg>
+    </div>
+    <div class="col">
+      <div class="lbl">Before</div>
+      <div class="val" style="color:var(--ink-soft)">{before}</div>
+      <div class="sub">{beforeSub}</div>
+    </div>
+    <div class="col" style="text-align:center">
+      <div class="lbl">Result</div>
+      <div class="val" style="color:var(--coral);font-size:38px">{result}</div>
+      <div class="sub">{resultSub}</div>
+    </div>
+    <div class="col" style="text-align:right">
+      <div class="lbl">After</div>
+      <div class="val">{after}</div>
+      <div class="sub">{afterSub}</div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,198 @@
+---
+import { getCollection, render } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import { byDateDesc, buildToc } from "@/lib/posts";
+import H2 from "../../components/post/H2.astro";
+import Cover from "../../components/post/Cover.astro";
+import Compare from "../../components/post/Compare.astro";
+import CompareCol from "../../components/post/CompareCol.astro";
+import CRow from "../../components/post/CRow.astro";
+import Callout from "../../components/post/Callout.astro";
+import PullQuote from "../../components/post/PullQuote.astro";
+import StickyNote from "../../components/post/StickyNote.astro";
+import "../../styles/post.css";
+
+export async function getStaticPaths() {
+  const posts = (await getCollection("posts")).sort(byDateDesc);
+  return posts.map((entry, i) => ({
+    params: { slug: entry.id },
+    props: { entry, prev: posts[i + 1], next: posts[i - 1] },
+  }));
+}
+
+const { entry, prev, next } = Astro.props;
+const { Content } = await render(entry);
+const toc = buildToc(entry.body);
+const proseClass = entry.data.numbered === false ? "prose" : "prose prose-mdx";
+const tagColor = ["sun", "sky", "mint", "coral"];
+const components = { H2, Cover, Compare, CompareCol, CRow, Callout, PullQuote, StickyNote };
+---
+
+<Base title={`${entry.data.title} — S M Al Hasib`} description={entry.data.excerpt} ogType="article">
+  <div class="progress" id="progress"></div>
+
+  <a class="back-home" href="/" aria-label="Back to homepage">
+    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 L 5 8 L 10 13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span class="h">home</span>
+    <span class="h-meta" style="color:var(--ink-soft);font-weight:600;font-size:12.5px">smalhasib.com</span>
+  </a>
+
+  <article>
+    <header>
+      <h1 class="title">{entry.data.title}</h1>
+      <div class="meta">
+        <span>{entry.data.date}</span>
+        <span class="dot"></span>
+        <span>{entry.data.read} read</span>
+        <span class="dot"></span>
+        <div class="tags">
+          {entry.data.tags.map((t, i) => (
+            <span class={`post-pill ${tagColor[i % tagColor.length]}`}>{t}</span>
+          ))}
+        </div>
+      </div>
+      <div class="byline">
+        <span class="avatar-chip">H</span>
+        <div>
+          <div>S M Al Hasib</div>
+          <div class="by-meta">Lead Engineer, FluentBot · Sylhet, BD</div>
+        </div>
+      </div>
+    </header>
+
+    <div class="layout">
+      {toc.length > 0 && (
+        <aside class="toc" aria-label="Table of contents">
+          <h4>On this page</h4>
+          <ol>
+            {toc.map((h, i) => (
+              <li><a href={`#${h.id}`} data-active={i === 0 ? "1" : "0"}>{h.text}</a></li>
+            ))}
+          </ol>
+        </aside>
+      )}
+
+      <div class={proseClass}>
+        <Content components={components} />
+      </div>
+    </div>
+
+    <div class="pn-separator" aria-hidden="true">
+      <svg viewBox="0 0 480 30" preserveAspectRatio="none">
+        <path d="M4 15 Q 30 0, 60 15 T 120 15 T 180 15 T 240 15 T 300 15 T 360 15 T 420 15 T 476 15"/>
+      </svg>
+    </div>
+
+    <nav class="pn" aria-label="Post navigation">
+      {prev ? (
+        <a href={`/writing/${prev.id}`} class="prev">
+          <div class="dir">← previous</div>
+          <div class="ttl">{prev.data.title}</div>
+        </a>
+      ) : <span />}
+      {next ? (
+        <a href={`/writing/${next.id}`} class="next">
+          <div class="dir">next →</div>
+          <div class="ttl">{next.data.title}</div>
+        </a>
+      ) : <span />}
+    </nav>
+
+    <div class="rss-tape">
+      <div class="inner">
+        <span>get the next one →</span>
+        <a href="/rss.xml" class="rss-link" title="RSS feed">/ RSS</a>
+      </div>
+    </div>
+  </article>
+
+  <div class="read-bubble" id="read-bubble" aria-hidden="true">
+    <svg viewBox="0 0 76 76">
+      <circle cx="38" cy="38" r="32" fill="none" stroke="rgba(36,31,27,.12)" stroke-width="6"/>
+      <circle id="read-ring" cx="38" cy="38" r="32" fill="none" stroke="var(--coral)" stroke-width="6" stroke-linecap="round" stroke-dasharray="201" stroke-dashoffset="201" transform="rotate(-90 38 38)"/>
+    </svg>
+    <div class="lbl"><span id="read-pct">0</span>%<small>read</small></div>
+  </div>
+</Base>
+
+<script>
+  // Dress rehype-pretty-code figures as cream-cartoon code stickers.
+  document.querySelectorAll("figure[data-rehype-pretty-code-figure]").forEach((fig) => {
+    if (fig.classList.contains("codeblock")) return;
+    fig.classList.add("codeblock");
+    const cap = fig.querySelector("[data-rehype-pretty-code-title]");
+    if (cap && !cap.querySelector(".dots")) {
+      cap.classList.add("filebar");
+      const dots = document.createElement("span");
+      dots.className = "dots";
+      dots.innerHTML = "<i></i><i></i><i></i>";
+      cap.insertBefore(dots, cap.firstChild);
+    }
+    if (!fig.querySelector(".copy")) {
+      const btn = document.createElement("button");
+      btn.className = "copy";
+      btn.setAttribute("data-copy", "");
+      btn.textContent = "Copy";
+      fig.appendChild(btn);
+    }
+  });
+
+  // scroll progress + reading bubble
+  const progress = document.getElementById("progress");
+  const ring = document.getElementById("read-ring");
+  const pctEl = document.getElementById("read-pct");
+  const RING = 2 * Math.PI * 32;
+  ring?.setAttribute("stroke-dasharray", RING.toFixed(2));
+  const onScroll = () => {
+    const h = document.documentElement;
+    const scrollable = h.scrollHeight - h.clientHeight;
+    const ratio = scrollable > 0 ? h.scrollTop / scrollable : 0;
+    const pct = Math.max(0, Math.min(100, ratio * 100));
+    if (progress) progress.style.width = pct + "%";
+    ring?.setAttribute("stroke-dashoffset", (RING * (1 - ratio)).toFixed(2));
+    if (pctEl) pctEl.textContent = String(Math.round(pct));
+  };
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  // TOC scroll-spy
+  const tocLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>(".toc a"));
+  const headings = Array.from(document.querySelectorAll(".prose h2[id]"));
+  if (headings.length) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        if (!visible.length) return;
+        const id = visible[0].target.id;
+        tocLinks.forEach((a) => (a.dataset.active = a.getAttribute("href") === "#" + id ? "1" : "0"));
+      },
+      { rootMargin: "-30% 0px -55% 0px", threshold: 0 }
+    );
+    headings.forEach((h) => io.observe(h));
+  }
+
+  // copy buttons
+  document.querySelectorAll(".copy[data-copy]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const pre = btn.parentElement?.querySelector("pre");
+      const text = (pre as HTMLElement)?.innerText || "";
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch (_) {
+        const t = document.createElement("textarea");
+        t.value = text;
+        document.body.appendChild(t);
+        t.select();
+        document.execCommand("copy");
+        t.remove();
+      }
+      const orig = btn.textContent;
+      btn.textContent = "copied!";
+      (btn as HTMLElement).dataset.ok = "1";
+      setTimeout(() => {
+        btn.textContent = orig;
+        (btn as HTMLElement).dataset.ok = "0";
+      }, 1400);
+    });
+  });
+</script>

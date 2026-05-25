@@ -1,0 +1,8 @@
+---
+interface Props { k: string; v: string; hot?: boolean }
+const { k, v, hot = false } = Astro.props;
+---
+<div class="row">
+  <span>{k}</span>
+  {hot ? <b>{v}</b> : <span>{v}</span>}
+</div>

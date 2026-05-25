@@ -1,0 +1,10 @@
+---
+import Doodle from "./Doodle.astro";
+---
+
+<div style="position:relative;height:0">
+  <div class="doodle" style="top:60px;left:8%"><Doodle name="handArrow" width={90} rotate={-18} /></div>
+  <div class="doodle wiggle" style="top:30px;right:12%"><Doodle name="star" size={36} color="var(--coral)" /></div>
+  <div class="doodle doodle--extra" style="top:100px;right:30%"><Doodle name="sparkle" size={20} color="var(--ink)" /></div>
+  <div class="doodle doodle--extra" style="top:80px;left:40%"><Doodle name="squiggle" width={60} color="var(--mint)" /></div>
+</div>

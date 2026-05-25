@@ -1,0 +1,76 @@
+---
+import { EXPERIENCE, SKILL_GROUPS, COMMUNITY, CV_HREF } from "@/lib/data";
+---
+
+<section id="about">
+  <div class="wrap">
+    <div class="row" style="margin-bottom:22px;gap:18px">
+      <span class="eyebrow">03 · About</span>
+    </div>
+
+    <div class="grid" style="grid-template-columns:1.1fr .9fr;gap:56px;align-items:start">
+      <div>
+        <h2 style="margin-bottom:22px">The short version.</h2>
+        <p style="margin-bottom:16px;font-size:18px">
+          I&apos;m a results-driven software engineer with 3+ years of experience. I moved from mobile development into
+          architecting enterprise-grade AI solutions, and in 2025 built and deployed <b>FluentBot</b> — a RAG-based
+          customer support agent — owning the full lifecycle.
+        </p>
+        <p style="color:var(--fg-soft);margin-bottom:28px">
+          I&apos;m happiest where retrieval, real-time backends, and CI/CD meet. I like systems that survive 3am pages,
+          and I like the small, boring decisions that get them there.
+        </p>
+
+        <h3 class="fredoka" style="font-size:22px;font-weight:700;margin-bottom:18px">Experience</h3>
+        <div class="timeline">
+          {EXPERIENCE.map((e) => (
+            <div class="tl-row">
+              <div class="tl-date">{e.when}</div>
+              <div class="tl-title">{e.title} <span class="tl-co">· {e.co}</span></div>
+              <p style="color:var(--fg-soft);margin-top:6px;max-width:560px">{e.body}</p>
+            </div>
+          ))}
+        </div>
+
+        <h3 class="fredoka" style="font-size:22px;font-weight:700;margin:32px 0 16px">Community</h3>
+        <div class="stack" style="gap:10px">
+          {COMMUNITY.map((c) => (
+            <div class="row" style="align-items:flex-start;gap:12px">
+              <span class="pill pill--tag" style="background:var(--sky);color:#1a1411;flex-shrink:0">{c.kind}</span>
+              <span style="color:var(--fg-soft)">{c.what}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <aside>
+        <h3 class="fredoka" style="font-size:22px;font-weight:700;margin-bottom:18px">Skills</h3>
+        <div class="stack" style="gap:18px">
+          {SKILL_GROUPS.map((g) => (
+            <div>
+              <div class="mono" style="font-size:12px;color:var(--fg-soft);text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px">{g.name}</div>
+              <div class="row" style="flex-wrap:wrap;gap:7px">
+                {g.items.map((it) => <span class="pill pill--tag" style="font-size:12px;padding:3px 9px">{it}</span>)}
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div class="sticker edu-card" style="margin-top:28px;padding:22px;--rot:1.5deg;transform:rotate(1.5deg);background:var(--sun)">
+          <div class="tape"></div>
+          <div class="mono edu-eyebrow" style="font-size:11px;text-transform:uppercase;letter-spacing:.08em">Education</div>
+          <div class="fredoka edu-title" style="font-size:20px;font-weight:700;margin-top:8px;line-height:1.2">BSc, Computer Science &amp; Engineering</div>
+          <div class="edu-school" style="margin-top:4px;font-weight:700">Shahjalal University of Science &amp; Technology</div>
+          <div class="mono edu-meta" style="font-size:12px;margin-top:6px">CGPA 3.40 / 4.00 · Jan 2019 — Feb 2024</div>
+        </div>
+
+        <a class="btn btn--sun" href={CV_HREF} target="_blank" rel="noopener" style="margin-top:24px">
+          download CV (PDF)
+          <svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true">
+            <path d="M7 1 V 10 M3 7 L 7 11 L 11 7 M2 14 H 12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </aside>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,46 @@
+---
+import { getCollection } from "astro:content";
+import Doodle from "./Doodle.astro";
+import { byDateDesc } from "@/lib/posts";
+
+const posts = (await getCollection("posts")).sort(byDateDesc).slice(0, 3);
+const tagColor = ["var(--sun)", "var(--sky)", "var(--mint)"];
+---
+
+<section id="writing">
+  <div class="wrap">
+    <div class="row" style="margin-bottom:22px;gap:18px">
+      <span class="eyebrow">04 · Writing</span>
+      <Doodle name="star" size={22} color="var(--coral)" />
+    </div>
+    <div style="display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:34px">
+      <h2>Recent posts.</h2>
+      <span class="mono" style="color:var(--fg-soft);font-size:13px;text-decoration:underline;text-decoration-style:wavy">all posts →</span>
+    </div>
+
+    <div class="grid" style="gap:22px">
+      {posts.map((p, i) => (
+        <a href={`/writing/${p.id}`} class="write-card pop-in" style={`animation-delay:${i * 0.06}s;display:block;text-decoration:none`}>
+          <div style="display:grid;grid-template-columns:180px 1fr auto;gap:24px;align-items:start">
+            <div>
+              <div class="mono" style="font-size:13px;color:var(--fg-soft)">{p.data.date}</div>
+              <div class="mono" style="font-size:12px;color:var(--fg-soft);margin-top:6px">· {p.data.read}</div>
+            </div>
+            <div>
+              <h3 class="fredoka" style="font-size:24px;font-weight:700;line-height:1.15;margin-bottom:8px;text-wrap:balance">{p.data.title}</h3>
+              <p style="color:var(--fg-soft);margin-bottom:14px">{p.data.excerpt}</p>
+              <div class="row" style="flex-wrap:wrap;gap:8px">
+                {p.data.tags.map((t) => (
+                  <span class="pill pill--tag" style={`background:${tagColor[i] ?? "var(--mint)"};color:#1a1411`}>{t}</span>
+                ))}
+              </div>
+            </div>
+            <div style="align-self:center;color:var(--fg-soft)">
+              <svg width="22" height="22" viewBox="0 0 22 22"><path d="M5 11 H 17 M12 5 L 18 11 L 12 17" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>

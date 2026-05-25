@@ -1,0 +1,8 @@
+---
+interface Props { type?: "tip" | "warn"; badge?: string }
+const { type = "tip", badge = "note" } = Astro.props;
+---
+<div class={`callout ${type}`}>
+  <span class="badge">{badge}</span>
+  <div><slot /></div>
+</div>

@@ -1,0 +1,85 @@
+---
+import Doodle from "./Doodle.astro";
+import { WORK } from "@/lib/data";
+const rots = ["-1.5deg", "1.2deg", "-.8deg"];
+---
+
+<section id="work">
+  <div class="wrap">
+    <div class="row" style="margin-bottom:22px;gap:18px;position:relative">
+      <span class="eyebrow">02 · Work</span>
+      <div class="doodle wiggle" style="position:relative;display:inline-block"><Doodle name="squiggle" width={50} /></div>
+    </div>
+    <div style="display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:34px">
+      <h2>Things I&apos;ve shipped.</h2>
+      <span class="mono" style="color:var(--fg-soft);font-size:13px">tap a card to peek inside ↓</span>
+    </div>
+
+    <div class="grid" style="gap:26px">
+      {WORK.map((w, i) => {
+        const rot = rots[i % rots.length];
+        return (
+          <div class="work-card pop-in" data-open="0" style={`--rot:${rot};transform:rotate(${rot});animation-delay:${i * 0.08}s`}>
+            <div style="display:grid;grid-template-columns:auto 1fr auto;gap:22px;align-items:center">
+              <div class="mono" style="font-size:38px;font-weight:500;color:var(--fg-soft);line-height:1">{w.n}</div>
+              <div>
+                <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+                  <h3 class="fredoka" style="font-size:30px;font-weight:700">{w.name}</h3>
+                  <span class="pill pill--tag" style={`background:${w.color};color:#1a1411`}>{w.outcome}</span>
+                </div>
+                <p style="color:var(--fg-soft);margin-top:8px;max-width:700px">{w.blurb}</p>
+                <div class="row" style="flex-wrap:wrap;gap:8px;margin-top:14px">
+                  {w.stack.map((s) => <span class="pill pill--tag">{s}</span>)}
+                </div>
+              </div>
+              <div style="display:flex;flex-direction:column;align-items:flex-end;gap:10px">
+                <span class="mono" style="font-size:12px;color:var(--fg-soft)">{w.year}</span>
+                <span class="chev" data-open="0">
+                  <svg width="22" height="22" viewBox="0 0 22 22"><path d="M5 8 L 11 14 L 17 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+              </div>
+            </div>
+
+            <div class="work-expand" hidden style="margin-top:24px;padding-top:22px;border-top:3px dashed var(--ink)">
+              <div class="grid" style="grid-template-columns:1fr 1fr 1fr;gap:18px">
+                <div>
+                  <div class="eyebrow" style="margin-bottom:10px">Problem</div>
+                  <p style="color:var(--fg)">{w.problem}</p>
+                </div>
+                <div>
+                  <div class="eyebrow" style="margin-bottom:10px">Approach</div>
+                  <p style="color:var(--fg)">{w.approach}</p>
+                </div>
+                <div>
+                  <div class="eyebrow" style="margin-bottom:10px">Outcome</div>
+                  <div class="stack" style="gap:10px">
+                    {w.outcomeBlocks.map(([n, l]) => (
+                      <div class="sticker" style="padding:10px 14px;border-radius:12px;box-shadow:4px 4px 0 var(--ink)">
+                        <div class="fredoka" style={`font-size:22px;font-weight:700;color:${w.color};line-height:1`}>{n}</div>
+                        <div style="font-size:13px;color:var(--fg-soft);margin-top:4px">{l}</div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>(".work-card").forEach((card) => {
+    const expand = card.querySelector<HTMLElement>(".work-expand");
+    const chev = card.querySelector<HTMLElement>(".chev");
+    expand?.addEventListener("click", (e) => e.stopPropagation());
+    card.addEventListener("click", () => {
+      const open = card.dataset.open === "1";
+      card.dataset.open = open ? "0" : "1";
+      if (chev) chev.dataset.open = open ? "0" : "1";
+      if (expand) expand.hidden = open;
+    });
+  });
+</script>
