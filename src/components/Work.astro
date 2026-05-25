@@ -25,7 +25,7 @@ const rots = ["-1.5deg", "1.2deg", "-.8deg"];
               <div>
                 <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
                   <h3 class="fredoka" style="font-size:30px;font-weight:700">{w.name}</h3>
-                  <span class="pill pill--tag" style={`background:${w.color};color:#1a1411`}>{w.outcome}</span>
+                  {w.outcome && <span class="pill pill--tag" style={`background:${w.color};color:#1a1411`}>{w.outcome}</span>}
                 </div>
                 <p style="color:var(--fg-soft);margin-top:8px;max-width:700px">{w.blurb}</p>
                 <div class="row" style="flex-wrap:wrap;gap:8px;margin-top:14px">

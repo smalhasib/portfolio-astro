@@ -6,8 +6,6 @@ export const SKILLS_HERO = ["Python", "LangChain", "RAG", "Laravel", "Vue", "Sve
 
 // Locked Tweaks defaults from the design tool.
 export const HERO_STATS = [
-  { num: "−70%", lbl: "RAG latency" },
-  { num: "−80%", lbl: "widget bundle" },
   { num: "3+ yrs", lbl: "experience" },
 ];
 
@@ -33,7 +31,7 @@ export const WORK: WorkItem[] = [
     name: "FluentBot",
     year: "2025 → now",
     role: "Lead Engineer",
-    outcome: "−70% RAG response latency",
+    outcome: "",
     blurb:
       "AI-powered customer-support agent built on a RAG architecture. Owned the full lifecycle: retrieval, infra, frontend widget, and zero-downtime deploys.",
     stack: ["Python", "LangChain", "LangGraph", "ChromaDB", "Postgres", "Redis", "Laravel", "Vue", "Svelte"],
@@ -49,29 +47,8 @@ export const WORK: WorkItem[] = [
     ],
   },
   {
-    id: "widget",
-    n: "02",
-    name: "FluentBot Chat Widget",
-    year: "2025",
-    role: "Solo build",
-    outcome: "−80% JS bundle",
-    blurb:
-      "Refactored an embeddable Svelte chat widget off its UI dependencies to vanilla — same surface, a fraction of the bytes.",
-    stack: ["Svelte", "TypeScript", "TailwindCSS"],
-    color: "var(--sky)",
-    problem:
-      "Embedding the widget on a customer's marketing site was burning measurable LCP and inflating Core Web Vitals. The UI library was carrying us, not helping us.",
-    approach:
-      "Catalogued every UI primitive in use, rebuilt them as small vanilla components, tree-shook the build, dropped runtime CSS-in-JS in favour of utility classes scoped to a shadow root.",
-    outcomeBlocks: [
-      ["−80%", "JS bundle shipped to host"],
-      ["Same", "feature surface area"],
-      ["1", "iframe-free embed"],
-    ],
-  },
-  {
     id: "mysust",
-    n: "03",
+    n: "02",
     name: "MySUST",
     year: "2023–2024",
     role: "Mobile dev",
